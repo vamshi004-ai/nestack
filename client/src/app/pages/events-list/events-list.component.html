@@ -1,0 +1,61 @@
+<section class="page">
+  <header class="page-header">
+    <div>
+      <h1>Webhook Events</h1>
+      <p>All events queued for delivery to customer endpoints.</p>
+    </div>
+    <div class="actions">
+      <button type="button" class="btn btn-secondary" (click)="loadEvents()">Refresh</button>
+      <a routerLink="/create" class="btn btn-primary">+ New Event</a>
+    </div>
+  </header>
+
+  @if (loading() && events().length === 0) {
+    <p class="muted">Loading events…</p>
+  }
+
+  @if (error()) {
+    <div class="alert alert-error">{{ error() }}</div>
+  }
+
+  @if (!loading() && !error() && events().length === 0) {
+    <div class="empty card">
+      <p>No events yet.</p>
+      <a routerLink="/create" class="btn btn-primary">Create your first event</a>
+    </div>
+  }
+
+  @if (events().length > 0) {
+    <div class="card table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Type</th>
+            <th>Status</th>
+            <th>Attempts</th>
+            <th>Created</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (event of events(); track event.id) {
+            <tr>
+              <td>
+                <strong>{{ event.type }}</strong>
+                <small class="mono">{{ event.id }}</small>
+              </td>
+              <td>
+                <span [class]="statusClass(event.status)">{{ event.status }}</span>
+              </td>
+              <td>{{ event.attempts.length }}</td>
+              <td>{{ event.created_at | date: 'medium' }}</td>
+              <td>
+                <a [routerLink]="['/events', event.id]" class="link">View</a>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</section>

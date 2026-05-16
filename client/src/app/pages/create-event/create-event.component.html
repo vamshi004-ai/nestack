@@ -1,0 +1,44 @@
+<section class="page">
+  <a routerLink="/" class="back-link">← All events</a>
+
+  <header class="page-header">
+    <div>
+      <h1>Create webhook event</h1>
+      <p>Queue a new event for delivery to a customer endpoint.</p>
+    </div>
+  </header>
+
+  @if (error()) {
+    <div class="alert alert-error">{{ error() }}</div>
+  }
+
+  <form class="card form" (ngSubmit)="submit()">
+    <label>
+      Event type
+      <input type="text" name="type" [(ngModel)]="type" required placeholder="payment.failed" />
+    </label>
+
+    <label>
+      Webhook URL
+      <input
+        type="url"
+        name="webhookUrl"
+        [(ngModel)]="webhookUrl"
+        required
+        placeholder="https://example.com/webhook"
+      />
+    </label>
+
+    <label>
+      Payload (JSON)
+      <textarea name="payload" [(ngModel)]="payloadJson" rows="8" required></textarea>
+    </label>
+
+    <div class="form-actions">
+      <a routerLink="/" class="btn btn-secondary">Cancel</a>
+      <button type="submit" class="btn btn-primary" [disabled]="loading()">
+        {{ loading() ? 'Creating…' : 'Create event' }}
+      </button>
+    </div>
+  </form>
+</section>

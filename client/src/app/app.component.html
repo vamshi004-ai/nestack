@@ -1,0 +1,23 @@
+<div class="layout">
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-icon">⚡</span>
+      <div>
+        <strong>Webhook Engine</strong>
+        <small>Nestack Assessment</small>
+      </div>
+    </div>
+    <nav>
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+        Events
+      </a>
+      <a routerLink="/create" routerLinkActive="active">Create event</a>
+    </nav>
+    <p class="sidebar-note">
+      Angular → Node API → SQLite
+    </p>
+  </aside>
+  <main class="main">
+    <router-outlet />
+  </main>
+</div>

@@ -1,0 +1,24 @@
+{
+  "name": "vamshi_nestack_submission",
+  "version": "1.0.0",
+  "description": "Webhook delivery engine - Nestack technical assessment",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "worker": "node src/worker.js",
+    "dev": "node --watch src/server.js",
+    "dev:worker": "node --watch src/worker.js",
+    "test:receiver": "node scripts/test-webhook-receiver.js",
+    "client": "npm --prefix client start",
+    "client:build": "npm --prefix client run build"
+  },
+  "keywords": ["webhook", "delivery"],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "better-sqlite3": "^11.8.1",
+    "dotenv": "^16.5.0",
+    "express": "^5.1.0",
+    "uuid": "^11.1.0"
+  }
+}

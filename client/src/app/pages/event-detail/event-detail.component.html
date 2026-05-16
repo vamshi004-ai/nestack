@@ -1,0 +1,68 @@
+<section class="page">
+  <a routerLink="/" class="back-link">← All events</a>
+
+  @if (loading() && !event()) {
+    <p class="muted">Loading event…</p>
+  }
+
+  @if (error()) {
+    <div class="alert alert-error">{{ error() }}</div>
+  }
+
+  @if (event(); as e) {
+    <header class="page-header">
+      <div>
+        <h1>{{ e.type }}</h1>
+        <p class="mono">{{ e.id }}</p>
+      </div>
+      <span [class]="statusClass(e.status)">{{ e.status }}</span>
+    </header>
+
+    @if (retryMessage()) {
+      <div class="alert alert-info">{{ retryMessage() }}</div>
+    }
+
+    <div class="grid">
+      <div class="card">
+        <h2>Details</h2>
+        <dl>
+          <dt>Webhook URL</dt>
+          <dd class="mono break">{{ e.webhook_url }}</dd>
+          <dt>Created</dt>
+          <dd>{{ e.created_at | date: 'medium' }}</dd>
+          <dt>Payload</dt>
+          <dd><pre>{{ e.payload | json }}</pre></dd>
+        </dl>
+
+        @if (e.status === 'dead') {
+          <button type="button" class="btn btn-primary" (click)="retry()">
+            Retry delivery
+          </button>
+        }
+      </div>
+
+      <div class="card">
+        <h2>Delivery attempts ({{ e.attempts.length }})</h2>
+
+        @if (e.attempts.length === 0) {
+          <p class="muted">No attempts yet. Worker will deliver shortly.</p>
+        } @else {
+          <ul class="timeline">
+            @for (attempt of e.attempts; track attempt.attempted_at) {
+              <li [class]="'timeline-item outcome-' + attempt.outcome">
+                <div class="timeline-head">
+                  <strong>{{ attempt.outcome }}</strong>
+                  <span>{{ attempt.attempted_at | date: 'medium' }}</span>
+                </div>
+                <p>
+                  HTTP status:
+                  {{ attempt.http_status ?? 'timeout / network error' }}
+                </p>
+              </li>
+            }
+          </ul>
+        }
+      </div>
+    </div>
+  }
+</section>
